@@ -9,7 +9,7 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://skate3browsergame.w
 export const metadata: Metadata = {
   title: `All Pages — ${en.site.name}`,
   description: `Complete page directory of ${en.site.name}: every guide, category and article in one place.`,
-  alternates: { canonical: `${siteUrl}/catalog` },
+  alternates: { canonical: `${siteUrl}/en/catalog` },
 };
 
 export default async function CatalogPage() {

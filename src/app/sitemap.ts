@@ -21,7 +21,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // Static export: every page lives under its locale prefix (/en/...).
   return paths.map((path) => ({
       url: `${siteUrl}/en${path === "/" ? "" : path}`,
-      lastModified: new Date(),
+      lastModified: new Date("2026-12-03T00:00:00Z"),
       changeFrequency: path === "/" ? ("daily" as const) : ("weekly" as const),
       priority: path === "/" ? 1 : path === "/guide" ? 0.8 : 0.6,
   }));

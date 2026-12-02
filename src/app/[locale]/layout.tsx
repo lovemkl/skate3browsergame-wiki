@@ -32,11 +32,14 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const image = `${siteUrl}/images/hero.webp`;
   return {
     metadataBase: new URL(siteUrl),
+    icons: { icon: "/favicon.ico", apple: "/apple-touch-icon.png" },
+    manifest: "/site.webmanifest",
+    ...(locale !== "en" ? { robots: { index: false, follow: true } } : {}),
     title: { default: "Skate 3 Browser Game Wiki", template: "%s" },
     description: "How to play Skate 3 in your browser — the RPCS3-based web port explained step by step, the official Xbox Cloud Gaming route, system requirements, controls and every question answered.",
     openGraph: { type: "website", locale, url: siteUrl + "/en", siteName: "Skate 3 Browser Game Wiki", images: [{ url: image }] },
     twitter: { card: "summary_large_image", images: [image] },
-    alternates: { canonical: siteUrl + "/en", languages: { en: siteUrl + "/en", es: siteUrl + "/es", pt: siteUrl + "/pt", de: siteUrl + "/de", "x-default": siteUrl + "/en" } },
+    alternates: { canonical: siteUrl + "/en", languages: { en: `${siteUrl}/en`, "x-default": `${siteUrl}/en` } },
   };
 }
 

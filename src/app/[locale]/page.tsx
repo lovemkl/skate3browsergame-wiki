@@ -16,6 +16,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return {
     title: messages.home.meta.title,
     description: messages.home.meta.description,
+    ...(locale !== "en" ? { robots: { index: false, follow: true } } : {}),
     alternates: { canonical: `${siteUrl}/${locale}`, languages: { en: `${siteUrl}/en`, es: `${siteUrl}/es`, pt: `${siteUrl}/pt`, de: `${siteUrl}/de` } },
     openGraph: { title: messages.home.meta.title, description: messages.home.meta.description, url: `${siteUrl}/${locale}`, images: [`${siteUrl}/images/hero.webp`] },
   };

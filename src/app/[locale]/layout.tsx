@@ -7,9 +7,10 @@ import { NextIntlClientProvider } from "next-intl";
 import { notFound } from "next/navigation";
 import { ThemeProvider } from "next-themes";
 import { JsonLd, SiteFooter, SiteHeader } from "@/components/site";
+import { getDynamicNavigation } from "@/lib/content";
 import { SidebarAds } from "@/components/ads/SidebarAds";
 import { DismissibleStickyBanner } from "@/components/ads/DismissibleStickyBanner";
-import { routing } from "@/i18n/routing";
+import { routing, type Locale } from "@/i18n/routing";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 const display = Bungee({ weight: "400", subsets: ["latin"], variable: "--font-display" });
@@ -71,7 +72,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
             <DismissibleStickyBanner adKey={process.env.NEXT_PUBLIC_AD_STICKY_320X50} />
             <SiteHeader locale={locale} />
             {children}
-            <SiteFooter locale={locale} />
+            <SiteFooter locale={locale} navGroups={getDynamicNavigation(locale as Locale)} />
           </NextIntlClientProvider>
         </ThemeProvider>
 

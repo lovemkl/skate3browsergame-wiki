@@ -7,8 +7,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Static paths that always exist
   const staticPaths = ["/", "/catalog", "/guide", "/features", "/comparisons", "/faq", "/privacy-policy", "/terms-of-service", "/copyright", "/about"];
 
-  // Dynamic paths: scan actual MDX content files
-  const contentPaths = await getAllContentPaths("en");
+  // Dynamic paths: scan actual MDX content files.
+  // Only content types the [...slug] route accepts (CONTENT_TYPES) are listed; an article in any other
+  // directory is a 404 and must not be advertised here (content/en/games is not a registered section).
+  const routable = new Set<string>(CONTENT_TYPES);
+  const contentPaths = (await getAllContentPaths("en")).filter((item) => routable.has(item.contentType));
   const dynamicPaths = contentPaths.map((item) => `/${[item.contentType, ...item.slug].join("/")}`);
 
   const paths = [...staticPaths, ...dynamicPaths];
@@ -35,8 +38,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   };
 
   // en-only sitemap: other locales are nav-only skeletons (thin-content guard)
+  // localePrefix is "always": every page lives under /en/..., so the URLs must keep that prefix
   return paths.map((path) => ({
-    url: `${siteUrl}${path === "/" ? "" : path}`,
+    url: `${siteUrl}/en${path === "/" ? "" : path}`,
     lastModified: lastModifiedFor(path),
     changeFrequency: path === "/" ? ("daily" as const) : ("weekly" as const),
     priority: path === "/" ? 1 : CONTENT_TYPES.includes(path.slice(1)) ? 0.8 : 0.6,
